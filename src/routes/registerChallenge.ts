@@ -32,7 +32,7 @@ router.post("/biometric/register-challenge", async (req, res) => {
     const url = new URL(origin);
 
     const options = await generateRegistrationOptions({
-      rpName: "Personal Investment Report",
+      rpName: "DongDenHobby",
       rpID: url.hostname,
       userID: Uint8Array.from(
         Array.from({ length: 10 }).map((_, index) => index)
