@@ -1,0 +1,13 @@
+import { NextFunction, Request, Response } from "express";
+import { config } from "../config";
+
+export function apiKeyAuth(req: Request, res: Response, next: NextFunction) {
+  const apiKey = req.header("x-api-key");
+
+  if (!apiKey || apiKey !== config.apiKey) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+  next();
+}
