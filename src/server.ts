@@ -6,7 +6,6 @@ import verifyCredential from "./routes/verifyCredential";
 import registerChallenge from "./routes/registerChallenge";
 import verifyRegistration from "./routes/verifyRegistration";
 import authChallenge from "./routes/authChallenge";
-import verifyPasswordStandalone from "./routes/verifyPasswordStandalone";
 
 const app = express();
 
@@ -18,7 +17,6 @@ app.use(verifyCredential);
 app.use(registerChallenge);
 app.use(verifyRegistration);
 app.use(authChallenge);
-app.use(verifyPasswordStandalone);
 
 app.listen(config.port, () => {
   console.log(`auth-service listening on port ${config.port}`);
